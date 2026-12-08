@@ -6,7 +6,8 @@
 #![allow(
     rustdoc::bare_urls,
     rustdoc::broken_intra_doc_links,
-    clippy::derive_partial_eq_without_eq
+    clippy::derive_partial_eq_without_eq,
+    clippy::doc_lazy_continuation
 )]
 #![forbid(unsafe_code)]
 #![warn(trivial_casts, trivial_numeric_casts, unused_import_braces)]
