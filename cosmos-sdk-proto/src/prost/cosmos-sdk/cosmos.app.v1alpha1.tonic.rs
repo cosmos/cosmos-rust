@@ -103,7 +103,7 @@ pub mod query_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/cosmos.app.v1alpha1.Query/Config");
             let mut req = request.into_request();
             req.extensions_mut()
@@ -230,7 +230,7 @@ pub mod query_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ConfigSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,

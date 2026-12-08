@@ -98,7 +98,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/Simulate");
             let mut req = request.into_request();
             req.extensions_mut()
@@ -112,7 +112,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/GetTx");
             let mut req = request.into_request();
             req.extensions_mut()
@@ -127,7 +127,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path =
                 http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/BroadcastTx");
             let mut req = request.into_request();
@@ -143,7 +143,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path =
                 http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/GetTxsEvent");
             let mut req = request.into_request();
@@ -159,7 +159,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path =
                 http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/GetBlockWithTxs");
             let mut req = request.into_request();
@@ -176,7 +176,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/TxDecode");
             let mut req = request.into_request();
             req.extensions_mut()
@@ -190,7 +190,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/TxEncode");
             let mut req = request.into_request();
             req.extensions_mut()
@@ -205,7 +205,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path =
                 http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/TxEncodeAmino");
             let mut req = request.into_request();
@@ -223,7 +223,7 @@ pub mod service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path =
                 http::uri::PathAndQuery::from_static("/cosmos.tx.v1beta1.Service/TxDecodeAmino");
             let mut req = request.into_request();
@@ -382,7 +382,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = SimulateSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -419,7 +419,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetTxSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -457,7 +457,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = BroadcastTxSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -495,7 +495,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetTxsEventSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -536,7 +536,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetBlockWithTxsSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -574,7 +574,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = TxDecodeSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -612,7 +612,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = TxEncodeSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -651,7 +651,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = TxEncodeAminoSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -690,7 +690,7 @@ pub mod service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = TxDecodeAminoSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,

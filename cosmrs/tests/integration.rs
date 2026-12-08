@@ -70,15 +70,15 @@ fn msg_send() {
     let docker_args = [
         "-d",
         "-p",
-        &format!("{}:{}", RPC_PORT, RPC_PORT),
+        &format!("{RPC_PORT}:{RPC_PORT}"),
         dev::GAIA_DOCKER_IMAGE,
         CHAIN_ID,
-        &sender_account_id.to_string(),
+        sender_account_id.as_ref(),
     ];
 
-    dev::docker_run(&docker_args, || {
+    dev::docker_run(docker_args, || {
         init_tokio_runtime().block_on(async {
-            let rpc_address = format!("http://localhost:{}", RPC_PORT);
+            let rpc_address = format!("http://localhost:{RPC_PORT}");
             let rpc_client = rpc::HttpClient::new(rpc_address.as_str()).unwrap();
             dev::poll_for_first_block(&rpc_client).await;
 
