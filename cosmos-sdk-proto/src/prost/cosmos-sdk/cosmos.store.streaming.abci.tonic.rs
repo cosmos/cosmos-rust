@@ -103,7 +103,7 @@ pub mod abci_listener_service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
                 "/cosmos.store.streaming.abci.ABCIListenerService/ListenFinalizeBlock",
             );
@@ -124,7 +124,7 @@ pub mod abci_listener_service_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
                 "/cosmos.store.streaming.abci.ABCIListenerService/ListenCommit",
             );
@@ -267,7 +267,7 @@ pub mod abci_listener_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ListenFinalizeBlockSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -309,7 +309,7 @@ pub mod abci_listener_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ListenCommitSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
