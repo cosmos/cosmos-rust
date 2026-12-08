@@ -308,6 +308,10 @@ fn copy_and_patch(src: impl AsRef<Path>, dest: impl AsRef<Path>) -> io::Result<(
             "#[cfg(feature = \"serde\")]\n\
             impl<'de> serde::Deserialize<'de> for",
         ),
+        // prost-build derives `Hash` from the proto definitions, but the
+        // `extern_path` type `tendermint_proto::google::protobuf::Any` does not
+        // implement it, so don't derive it on messages and oneofs.
+        ("Eq, Hash, ::prost::(Message|Oneof)", "Eq, ::prost::${1}"),
         // no_std compatibility
         ("std::fmt", "core::fmt"),
         ("std::option", "core::option"),
