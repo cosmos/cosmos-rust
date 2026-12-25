@@ -130,6 +130,13 @@ pub mod cosmos {
         }
     }
 
+    /// Hooks that run at regular intervals.
+    pub mod epochs {
+        pub mod v1beta1 {
+            include!("prost/cosmos-sdk/cosmos.epochs.v1beta1.rs");
+        }
+    }
+
     /// Messages and services handling evidence
     pub mod evidence {
         pub mod v1beta1 {
@@ -172,6 +179,13 @@ pub mod cosmos {
     pub mod params {
         pub mod v1beta1 {
             include!("prost/cosmos-sdk/cosmos.params.v1beta1.rs");
+        }
+    }
+
+    /// Messages and services handling the community pool
+    pub mod protocolpool {
+        pub mod v1 {
+            include!("prost/cosmos-sdk/cosmos.protocolpool.v1.rs");
         }
     }
 

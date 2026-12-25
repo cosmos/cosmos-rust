@@ -228,6 +228,21 @@ pub mod query_client {
                 .insert(GrpcMethod::new("cosmwasm.wasm.v1.Query", "Codes"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn code_info(
+            &mut self,
+            request: impl tonic::IntoRequest<super::QueryCodeInfoRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryCodeInfoResponse>, tonic::Status>
+        {
+            self.inner.ready().await.map_err(|e| {
+                tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
+            })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/cosmwasm.wasm.v1.Query/CodeInfo");
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("cosmwasm.wasm.v1.Query", "CodeInfo"));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn pinned_codes(
             &mut self,
             request: impl tonic::IntoRequest<super::QueryPinnedCodesRequest>,
@@ -275,6 +290,26 @@ pub mod query_client {
             req.extensions_mut().insert(GrpcMethod::new(
                 "cosmwasm.wasm.v1.Query",
                 "ContractsByCreator",
+            ));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn wasm_limits_config(
+            &mut self,
+            request: impl tonic::IntoRequest<super::QueryWasmLimitsConfigRequest>,
+        ) -> core::result::Result<
+            tonic::Response<super::QueryWasmLimitsConfigResponse>,
+            tonic::Status,
+        > {
+            self.inner.ready().await.map_err(|e| {
+                tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
+            })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path =
+                http::uri::PathAndQuery::from_static("/cosmwasm.wasm.v1.Query/WasmLimitsConfig");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new(
+                "cosmwasm.wasm.v1.Query",
+                "WasmLimitsConfig",
             ));
             self.inner.unary(req, path, codec).await
         }

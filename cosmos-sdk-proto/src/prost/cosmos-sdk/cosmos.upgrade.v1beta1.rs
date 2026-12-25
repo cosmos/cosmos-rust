@@ -92,8 +92,6 @@ impl ::prost::Name for CancelSoftwareUpgradeProposal {
     }
 }
 /// ModuleVersion specifies a module and its consensus version.
-///
-/// Since: cosmos-sdk 0.43
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct ModuleVersion {
     /// name of the app module
@@ -204,7 +202,6 @@ impl ::prost::Name for QueryUpgradedConsensusStateRequest {
 /// RPC method.
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryUpgradedConsensusStateResponse {
-    /// Since: cosmos-sdk 0.43
     #[prost(bytes = "vec", tag = "2")]
     pub upgraded_consensus_state: ::prost::alloc::vec::Vec<u8>,
 }
@@ -220,8 +217,6 @@ impl ::prost::Name for QueryUpgradedConsensusStateResponse {
 }
 /// QueryModuleVersionsRequest is the request type for the Query/ModuleVersions
 /// RPC method.
-///
-/// Since: cosmos-sdk 0.43
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryModuleVersionsRequest {
     /// module_name is a field to query a specific module
@@ -242,8 +237,6 @@ impl ::prost::Name for QueryModuleVersionsRequest {
 }
 /// QueryModuleVersionsResponse is the response type for the Query/ModuleVersions
 /// RPC method.
-///
-/// Since: cosmos-sdk 0.43
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QueryModuleVersionsResponse {
     /// module_versions is a list of module names with their consensus versions.
@@ -261,8 +254,6 @@ impl ::prost::Name for QueryModuleVersionsResponse {
     }
 }
 /// QueryAuthorityRequest is the request type for Query/Authority
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAuthorityRequest {}
 impl ::prost::Name for QueryAuthorityRequest {
@@ -276,8 +267,6 @@ impl ::prost::Name for QueryAuthorityRequest {
     }
 }
 /// QueryAuthorityResponse is the response type for Query/Authority
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAuthorityResponse {
     #[prost(string, tag = "1")]
@@ -294,8 +283,6 @@ impl ::prost::Name for QueryAuthorityResponse {
     }
 }
 /// MsgSoftwareUpgrade is the Msg/SoftwareUpgrade request type.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct MsgSoftwareUpgrade {
     /// authority is the address that controls the module (defaults to x/gov unless overwritten).
@@ -316,8 +303,6 @@ impl ::prost::Name for MsgSoftwareUpgrade {
     }
 }
 /// MsgSoftwareUpgradeResponse is the Msg/SoftwareUpgrade response type.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgSoftwareUpgradeResponse {}
 impl ::prost::Name for MsgSoftwareUpgradeResponse {
@@ -331,8 +316,6 @@ impl ::prost::Name for MsgSoftwareUpgradeResponse {
     }
 }
 /// MsgCancelUpgrade is the Msg/CancelUpgrade request type.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct MsgCancelUpgrade {
     /// authority is the address that controls the module (defaults to x/gov unless overwritten).
@@ -350,8 +333,6 @@ impl ::prost::Name for MsgCancelUpgrade {
     }
 }
 /// MsgCancelUpgradeResponse is the Msg/CancelUpgrade response type.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgCancelUpgradeResponse {}
 impl ::prost::Name for MsgCancelUpgradeResponse {

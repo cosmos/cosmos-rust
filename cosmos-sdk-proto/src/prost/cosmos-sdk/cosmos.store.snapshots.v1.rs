@@ -42,8 +42,6 @@ impl ::prost::Name for Metadata {
     }
 }
 /// SnapshotItem is an item contained in a rootmulti.Store snapshot.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct SnapshotItem {
     /// item is the specific type of snapshot item.
@@ -76,8 +74,6 @@ impl ::prost::Name for SnapshotItem {
     }
 }
 /// SnapshotStoreItem contains metadata about a snapshotted store.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct SnapshotStoreItem {
     #[prost(string, tag = "1")]
@@ -94,8 +90,6 @@ impl ::prost::Name for SnapshotStoreItem {
     }
 }
 /// SnapshotIAVLItem is an exported IAVL node.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct SnapshotIavlItem {
     #[prost(bytes = "vec", tag = "1")]
@@ -120,8 +114,6 @@ impl ::prost::Name for SnapshotIavlItem {
     }
 }
 /// SnapshotExtensionMeta contains metadata about an external snapshotter.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct SnapshotExtensionMeta {
     #[prost(string, tag = "1")]
@@ -140,8 +132,6 @@ impl ::prost::Name for SnapshotExtensionMeta {
     }
 }
 /// SnapshotExtensionPayload contains payloads of an external snapshotter.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct SnapshotExtensionPayload {
     #[prost(bytes = "vec", tag = "1")]

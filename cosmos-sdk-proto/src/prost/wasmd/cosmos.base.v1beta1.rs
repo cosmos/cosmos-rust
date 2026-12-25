@@ -43,6 +43,7 @@ impl ::prost::Name for DecCoin {
     }
 }
 /// IntProto defines a Protobuf wrapper around an Int object.
+/// Deprecated: Prefer to use math.Int directly. It supports binary Marshal and Unmarshal.
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct IntProto {
     #[prost(string, tag = "1")]
@@ -59,6 +60,7 @@ impl ::prost::Name for IntProto {
     }
 }
 /// DecProto defines a Protobuf wrapper around a Dec object.
+/// Deprecated: Prefer to use math.LegacyDec directly. It supports binary Marshal and Unmarshal.
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct DecProto {
     #[prost(string, tag = "1")]

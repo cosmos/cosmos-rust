@@ -80,8 +80,6 @@ impl ::prost::Name for QueryParamsResponse {
 }
 /// QuerySubspacesRequest defines a request type for querying for all registered
 /// subspaces and all keys for a subspace.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct QuerySubspacesRequest {}
 impl ::prost::Name for QuerySubspacesRequest {
@@ -96,8 +94,6 @@ impl ::prost::Name for QuerySubspacesRequest {
 }
 /// QuerySubspacesResponse defines the response types for querying for all
 /// registered subspaces and all keys for a subspace.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QuerySubspacesResponse {
     #[prost(message, repeated, tag = "1")]
@@ -115,8 +111,6 @@ impl ::prost::Name for QuerySubspacesResponse {
 }
 /// Subspace defines a parameter subspace name and all the keys that exist for
 /// the subspace.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct Subspace {
     #[prost(string, tag = "1")]

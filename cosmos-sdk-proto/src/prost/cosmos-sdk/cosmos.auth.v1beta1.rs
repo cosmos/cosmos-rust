@@ -45,8 +45,6 @@ impl ::prost::Name for ModuleAccount {
     }
 }
 /// ModuleCredential represents a unclaimable pubkey for base accounts controlled by modules.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct ModuleCredential {
     /// module_name is the name of the module used for address derivation (passed into address.Module).
@@ -112,8 +110,6 @@ impl ::prost::Name for GenesisState {
     }
 }
 /// QueryAccountsRequest is the request type for the Query/Accounts RPC method.
-///
-/// Since: cosmos-sdk 0.43
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAccountsRequest {
     /// pagination defines an optional pagination for the request.
@@ -131,8 +127,6 @@ impl ::prost::Name for QueryAccountsRequest {
     }
 }
 /// QueryAccountsResponse is the response type for the Query/Accounts RPC method.
-///
-/// Since: cosmos-sdk 0.43
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QueryAccountsResponse {
     /// accounts are the existing accounts
@@ -217,8 +211,6 @@ impl ::prost::Name for QueryParamsResponse {
     }
 }
 /// QueryModuleAccountsRequest is the request type for the Query/ModuleAccounts RPC method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct QueryModuleAccountsRequest {}
 impl ::prost::Name for QueryModuleAccountsRequest {
@@ -232,8 +224,6 @@ impl ::prost::Name for QueryModuleAccountsRequest {
     }
 }
 /// QueryModuleAccountsResponse is the response type for the Query/ModuleAccounts RPC method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QueryModuleAccountsResponse {
     #[prost(message, repeated, tag = "1")]
@@ -282,8 +272,6 @@ impl ::prost::Name for QueryModuleAccountByNameResponse {
     }
 }
 /// Bech32PrefixRequest is the request type for Bech32Prefix rpc method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct Bech32PrefixRequest {}
 impl ::prost::Name for Bech32PrefixRequest {
@@ -297,8 +285,6 @@ impl ::prost::Name for Bech32PrefixRequest {
     }
 }
 /// Bech32PrefixResponse is the response type for Bech32Prefix rpc method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct Bech32PrefixResponse {
     #[prost(string, tag = "1")]
@@ -315,8 +301,6 @@ impl ::prost::Name for Bech32PrefixResponse {
     }
 }
 /// AddressBytesToStringRequest is the request type for AddressString rpc method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct AddressBytesToStringRequest {
     #[prost(bytes = "vec", tag = "1")]
@@ -333,8 +317,6 @@ impl ::prost::Name for AddressBytesToStringRequest {
     }
 }
 /// AddressBytesToStringResponse is the response type for AddressString rpc method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct AddressBytesToStringResponse {
     #[prost(string, tag = "1")]
@@ -351,8 +333,6 @@ impl ::prost::Name for AddressBytesToStringResponse {
     }
 }
 /// AddressStringToBytesRequest is the request type for AccountBytes rpc method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct AddressStringToBytesRequest {
     #[prost(string, tag = "1")]
@@ -369,8 +349,6 @@ impl ::prost::Name for AddressStringToBytesRequest {
     }
 }
 /// AddressStringToBytesResponse is the response type for AddressBytes rpc method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct AddressStringToBytesResponse {
     #[prost(bytes = "vec", tag = "1")]
@@ -387,8 +365,6 @@ impl ::prost::Name for AddressStringToBytesResponse {
     }
 }
 /// QueryAccountAddressByIDRequest is the request type for AccountAddressByID rpc method
-///
-/// Since: cosmos-sdk 0.46.2
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAccountAddressByIdRequest {
     /// Deprecated, use account_id instead
@@ -400,8 +376,6 @@ pub struct QueryAccountAddressByIdRequest {
     #[prost(int64, tag = "1")]
     pub id: i64,
     /// account_id is the account number of the address to be queried.
-    ///
-    /// Since: cosmos-sdk 0.47
     #[prost(uint64, tag = "2")]
     pub account_id: u64,
 }
@@ -416,8 +390,6 @@ impl ::prost::Name for QueryAccountAddressByIdRequest {
     }
 }
 /// QueryAccountAddressByIDResponse is the response type for AccountAddressByID rpc method
-///
-/// Since: cosmos-sdk 0.46.2
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAccountAddressByIdResponse {
     #[prost(string, tag = "1")]
@@ -434,8 +406,6 @@ impl ::prost::Name for QueryAccountAddressByIdResponse {
     }
 }
 /// QueryAccountInfoRequest is the Query/AccountInfo request type.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAccountInfoRequest {
     /// address is the account address string.
@@ -453,8 +423,6 @@ impl ::prost::Name for QueryAccountInfoRequest {
     }
 }
 /// QueryAccountInfoResponse is the Query/AccountInfo response type.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAccountInfoResponse {
     /// info is the account info which is represented by BaseAccount.
@@ -472,8 +440,6 @@ impl ::prost::Name for QueryAccountInfoResponse {
     }
 }
 /// MsgUpdateParams is the Msg/UpdateParams request type.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct MsgUpdateParams {
     /// authority is the address that controls the module (defaults to x/gov unless overwritten).
@@ -497,8 +463,6 @@ impl ::prost::Name for MsgUpdateParams {
 }
 /// MsgUpdateParamsResponse defines the response structure for executing a
 /// MsgUpdateParams message.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgUpdateParamsResponse {}
 impl ::prost::Name for MsgUpdateParamsResponse {

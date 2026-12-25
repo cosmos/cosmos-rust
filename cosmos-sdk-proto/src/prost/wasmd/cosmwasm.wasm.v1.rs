@@ -99,6 +99,8 @@ pub struct ContractInfo {
     /// persistence model.
     #[prost(message, optional, tag = "7")]
     pub extension: ::core::option::Option<::tendermint_proto::google::protobuf::Any>,
+    #[prost(string, tag = "8")]
+    pub ibc2_port_id: ::prost::alloc::string::String,
 }
 impl ::prost::Name for ContractInfo {
     const NAME: &'static str = "ContractInfo";
@@ -692,7 +694,7 @@ pub struct InstantiateContractProposal {
     /// CodeID is the reference to the stored WASM code
     #[prost(uint64, tag = "5")]
     pub code_id: u64,
-    /// Label is optional metadata to be stored with a constract instance.
+    /// Label is optional metadata to be stored with a contract instance.
     #[prost(string, tag = "6")]
     pub label: ::prost::alloc::string::String,
     /// Msg json encoded message to be passed to the contract on instantiation
@@ -724,7 +726,7 @@ pub struct InstantiateContract2Proposal {
     /// Description is a human readable text
     #[prost(string, tag = "2")]
     pub description: ::prost::alloc::string::String,
-    /// RunAs is the address that is passed to the contract's enviroment as sender
+    /// RunAs is the address that is passed to the contract's environment as sender
     #[prost(string, tag = "3")]
     pub run_as: ::prost::alloc::string::String,
     /// Admin is an optional address that can execute migrations
@@ -733,7 +735,7 @@ pub struct InstantiateContract2Proposal {
     /// CodeID is the reference to the stored WASM code
     #[prost(uint64, tag = "5")]
     pub code_id: u64,
-    /// Label is optional metadata to be stored with a constract instance.
+    /// Label is optional metadata to be stored with a contract instance.
     #[prost(string, tag = "6")]
     pub label: ::prost::alloc::string::String,
     /// Msg json encode message to be passed to the contract on instantiation
@@ -998,7 +1000,7 @@ pub struct UpdateInstantiateConfigProposal {
     /// Description is a human readable text
     #[prost(string, tag = "2")]
     pub description: ::prost::alloc::string::String,
-    /// AccessConfigUpdate contains the list of code ids and the access config
+    /// AccessConfigUpdates contains the list of code ids and the access config
     /// to be applied.
     #[prost(message, repeated, tag = "3")]
     pub access_config_updates: ::prost::alloc::vec::Vec<AccessConfigUpdate>,
@@ -1040,7 +1042,7 @@ pub struct StoreAndInstantiateContractProposal {
     /// Admin is an optional address that can execute migrations
     #[prost(string, tag = "7")]
     pub admin: ::prost::alloc::string::String,
-    /// Label is optional metadata to be stored with a constract instance.
+    /// Label is optional metadata to be stored with a contract instance.
     #[prost(string, tag = "8")]
     pub label: ::prost::alloc::string::String,
     /// Msg json encoded message to be passed to the contract on instantiation
@@ -1156,7 +1158,7 @@ impl ::prost::Name for QueryContractHistoryResponse {
 /// RPC method
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryContractsByCodeRequest {
-    /// grpc-gateway_out does not support Go style CodID
+    /// grpc-gateway_out does not support Go style CodeID
     #[prost(uint64, tag = "1")]
     pub code_id: u64,
     /// pagination defines an optional pagination for the request.
@@ -1319,7 +1321,7 @@ impl ::prost::Name for QuerySmartContractStateResponse {
 /// QueryCodeRequest is the request type for the Query/Code RPC method
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct QueryCodeRequest {
-    /// grpc-gateway_out does not support Go style CodID
+    /// grpc-gateway_out does not support Go style CodeID
     #[prost(uint64, tag = "1")]
     pub code_id: u64,
 }
@@ -1331,6 +1333,45 @@ impl ::prost::Name for QueryCodeRequest {
     }
     fn type_url() -> ::prost::alloc::string::String {
         "/cosmwasm.wasm.v1.QueryCodeRequest".into()
+    }
+}
+/// QueryCodeInfoRequest is the request type for the Query/CodeInfo RPC method
+#[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
+pub struct QueryCodeInfoRequest {
+    /// grpc-gateway_out does not support Go style CodeID
+    #[prost(uint64, tag = "1")]
+    pub code_id: u64,
+}
+impl ::prost::Name for QueryCodeInfoRequest {
+    const NAME: &'static str = "QueryCodeInfoRequest";
+    const PACKAGE: &'static str = "cosmwasm.wasm.v1";
+    fn full_name() -> ::prost::alloc::string::String {
+        "cosmwasm.wasm.v1.QueryCodeInfoRequest".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "/cosmwasm.wasm.v1.QueryCodeInfoRequest".into()
+    }
+}
+/// QueryCodeInfoResponse is the response type for the Query/CodeInfo RPC method
+#[derive(Clone, PartialEq, Eq, ::prost::Message)]
+pub struct QueryCodeInfoResponse {
+    #[prost(uint64, tag = "1")]
+    pub code_id: u64,
+    #[prost(string, tag = "2")]
+    pub creator: ::prost::alloc::string::String,
+    #[prost(bytes = "vec", tag = "3")]
+    pub checksum: ::prost::alloc::vec::Vec<u8>,
+    #[prost(message, optional, tag = "4")]
+    pub instantiate_permission: ::core::option::Option<AccessConfig>,
+}
+impl ::prost::Name for QueryCodeInfoResponse {
+    const NAME: &'static str = "QueryCodeInfoResponse";
+    const PACKAGE: &'static str = "cosmwasm.wasm.v1";
+    fn full_name() -> ::prost::alloc::string::String {
+        "cosmwasm.wasm.v1.QueryCodeInfoResponse".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "/cosmwasm.wasm.v1.QueryCodeInfoResponse".into()
     }
 }
 /// CodeInfoResponse contains code meta data from CodeInfo
@@ -1526,6 +1567,38 @@ impl ::prost::Name for QueryContractsByCreatorResponse {
         "/cosmwasm.wasm.v1.QueryContractsByCreatorResponse".into()
     }
 }
+/// QueryWasmLimitsConfigRequest is the request type for the
+/// Query/WasmLimitsConfig RPC method.
+#[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
+pub struct QueryWasmLimitsConfigRequest {}
+impl ::prost::Name for QueryWasmLimitsConfigRequest {
+    const NAME: &'static str = "QueryWasmLimitsConfigRequest";
+    const PACKAGE: &'static str = "cosmwasm.wasm.v1";
+    fn full_name() -> ::prost::alloc::string::String {
+        "cosmwasm.wasm.v1.QueryWasmLimitsConfigRequest".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "/cosmwasm.wasm.v1.QueryWasmLimitsConfigRequest".into()
+    }
+}
+/// QueryWasmLimitsConfigResponse is the response type for the
+/// Query/WasmLimitsConfig RPC method. It contains the JSON encoded limits for
+/// static validation of Wasm files.
+#[derive(Clone, PartialEq, Eq, ::prost::Message)]
+pub struct QueryWasmLimitsConfigResponse {
+    #[prost(string, tag = "1")]
+    pub config: ::prost::alloc::string::String,
+}
+impl ::prost::Name for QueryWasmLimitsConfigResponse {
+    const NAME: &'static str = "QueryWasmLimitsConfigResponse";
+    const PACKAGE: &'static str = "cosmwasm.wasm.v1";
+    fn full_name() -> ::prost::alloc::string::String {
+        "cosmwasm.wasm.v1.QueryWasmLimitsConfigResponse".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "/cosmwasm.wasm.v1.QueryWasmLimitsConfigResponse".into()
+    }
+}
 /// QueryBuildAddressRequest is the request type for the Query/BuildAddress RPC
 /// method.
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
@@ -1670,7 +1743,7 @@ impl ::prost::Name for MsgInstantiateContractResponse {
     }
 }
 /// MsgInstantiateContract2 create a new smart contract instance for the given
-/// code id with a predicable address.
+/// code id with a predictable address.
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgInstantiateContract2 {
     /// Sender is the that actor that signed the messages
@@ -2104,7 +2177,7 @@ pub struct MsgStoreAndInstantiateContract {
     /// Admin is an optional address that can execute migrations
     #[prost(string, tag = "6")]
     pub admin: ::prost::alloc::string::String,
-    /// Label is optional metadata to be stored with a constract instance.
+    /// Label is optional metadata to be stored with a contract instance.
     #[prost(string, tag = "7")]
     pub label: ::prost::alloc::string::String,
     /// Msg json encoded message to be passed to the contract on instantiation

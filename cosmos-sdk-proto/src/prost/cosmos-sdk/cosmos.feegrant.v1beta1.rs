@@ -193,8 +193,6 @@ impl ::prost::Name for QueryAllowancesResponse {
     }
 }
 /// QueryAllowancesByGranterRequest is the request type for the Query/AllowancesByGranter RPC method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryAllowancesByGranterRequest {
     #[prost(string, tag = "1")]
@@ -214,8 +212,6 @@ impl ::prost::Name for QueryAllowancesByGranterRequest {
     }
 }
 /// QueryAllowancesByGranterResponse is the response type for the Query/AllowancesByGranter RPC method.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QueryAllowancesByGranterResponse {
     /// allowances that have been issued by the granter.
@@ -306,8 +302,6 @@ impl ::prost::Name for MsgRevokeAllowanceResponse {
     }
 }
 /// MsgPruneAllowances prunes expired fee allowances.
-///
-/// Since cosmos-sdk 0.50
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct MsgPruneAllowances {
     /// pruner is the address of the user pruning expired allowances.
@@ -325,8 +319,6 @@ impl ::prost::Name for MsgPruneAllowances {
     }
 }
 /// MsgPruneAllowancesResponse defines the Msg/PruneAllowancesResponse response type.
-///
-/// Since cosmos-sdk 0.50
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgPruneAllowancesResponse {}
 impl ::prost::Name for MsgPruneAllowancesResponse {

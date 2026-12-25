@@ -203,7 +203,7 @@ impl ::prost::Name for QueryConfigRequest {
         "/cosmos.app.v1alpha1.QueryConfigRequest".into()
     }
 }
-/// QueryConfigRequest is the Query/Config response type.
+/// QueryConfigResponse is the Query/Config response type.
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QueryConfigResponse {
     /// config is the current app config.

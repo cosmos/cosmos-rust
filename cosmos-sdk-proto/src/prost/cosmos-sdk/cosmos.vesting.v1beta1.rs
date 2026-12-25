@@ -107,8 +107,6 @@ impl ::prost::Name for PeriodicVestingAccount {
 /// PermanentLockedAccount implements the VestingAccount interface. It does
 /// not ever release coins, locking them indefinitely. Coins in this account can
 /// still be used for delegating and for governance votes even while locked.
-///
-/// Since: cosmos-sdk 0.43
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct PermanentLockedAccount {
     #[prost(message, optional, tag = "1")]
@@ -165,8 +163,6 @@ impl ::prost::Name for MsgCreateVestingAccountResponse {
 }
 /// MsgCreatePermanentLockedAccount defines a message that enables creating a permanent
 /// locked account.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgCreatePermanentLockedAccount {
     #[prost(string, tag = "1")]
@@ -187,8 +183,6 @@ impl ::prost::Name for MsgCreatePermanentLockedAccount {
     }
 }
 /// MsgCreatePermanentLockedAccountResponse defines the Msg/CreatePermanentLockedAccount response type.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgCreatePermanentLockedAccountResponse {}
 impl ::prost::Name for MsgCreatePermanentLockedAccountResponse {
@@ -203,8 +197,6 @@ impl ::prost::Name for MsgCreatePermanentLockedAccountResponse {
 }
 /// MsgCreateVestingAccount defines a message that enables creating a vesting
 /// account.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgCreatePeriodicVestingAccount {
     #[prost(string, tag = "1")]
@@ -229,8 +221,6 @@ impl ::prost::Name for MsgCreatePeriodicVestingAccount {
 }
 /// MsgCreateVestingAccountResponse defines the Msg/CreatePeriodicVestingAccount
 /// response type.
-///
-/// Since: cosmos-sdk 0.46
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgCreatePeriodicVestingAccountResponse {}
 impl ::prost::Name for MsgCreatePeriodicVestingAccountResponse {

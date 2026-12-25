@@ -890,7 +890,6 @@ impl ::prost::Name for MsgWithdrawDelegatorReward {
 /// response type.
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgWithdrawDelegatorRewardResponse {
-    /// Since: cosmos-sdk 0.46
     #[prost(message, repeated, tag = "1")]
     pub amount: ::prost::alloc::vec::Vec<super::super::base::v1beta1::Coin>,
 }
@@ -925,7 +924,6 @@ impl ::prost::Name for MsgWithdrawValidatorCommission {
 /// Msg/WithdrawValidatorCommission response type.
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgWithdrawValidatorCommissionResponse {
-    /// Since: cosmos-sdk 0.46
     #[prost(message, repeated, tag = "1")]
     pub amount: ::prost::alloc::vec::Vec<super::super::base::v1beta1::Coin>,
 }
@@ -972,8 +970,6 @@ impl ::prost::Name for MsgFundCommunityPoolResponse {
     }
 }
 /// MsgUpdateParams is the Msg/UpdateParams request type.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct MsgUpdateParams {
     /// authority is the address that controls the module (defaults to x/gov unless overwritten).
@@ -997,8 +993,6 @@ impl ::prost::Name for MsgUpdateParams {
 }
 /// MsgUpdateParamsResponse defines the response structure for executing a
 /// MsgUpdateParams message.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgUpdateParamsResponse {}
 impl ::prost::Name for MsgUpdateParamsResponse {
@@ -1014,8 +1008,6 @@ impl ::prost::Name for MsgUpdateParamsResponse {
 /// MsgCommunityPoolSpend defines a message for sending tokens from the community
 /// pool to another account. This message is typically executed via a governance
 /// proposal with the governance module being the executing authority.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgCommunityPoolSpend {
     /// authority is the address that controls the module (defaults to x/gov unless overwritten).
@@ -1038,8 +1030,6 @@ impl ::prost::Name for MsgCommunityPoolSpend {
 }
 /// MsgCommunityPoolSpendResponse defines the response to executing a
 /// MsgCommunityPoolSpend message.
-///
-/// Since: cosmos-sdk 0.47
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgCommunityPoolSpendResponse {}
 impl ::prost::Name for MsgCommunityPoolSpendResponse {
@@ -1054,8 +1044,6 @@ impl ::prost::Name for MsgCommunityPoolSpendResponse {
 }
 /// DepositValidatorRewardsPool defines the request structure to provide
 /// additional rewards to delegators from a specific validator.
-///
-/// Since: cosmos-sdk 0.50
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MsgDepositValidatorRewardsPool {
     #[prost(string, tag = "1")]
@@ -1077,8 +1065,6 @@ impl ::prost::Name for MsgDepositValidatorRewardsPool {
 }
 /// MsgDepositValidatorRewardsPoolResponse defines the response to executing a
 /// MsgDepositValidatorRewardsPool message.
-///
-/// Since: cosmos-sdk 0.50
 #[derive(Clone, Copy, PartialEq, Eq, ::prost::Message)]
 pub struct MsgDepositValidatorRewardsPoolResponse {}
 impl ::prost::Name for MsgDepositValidatorRewardsPoolResponse {

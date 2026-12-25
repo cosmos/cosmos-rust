@@ -210,6 +210,24 @@ pub mod query_client {
                 .insert(GrpcMethod::new("cosmos.bank.v1beta1.Query", "Params"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn denoms_metadata(
+            &mut self,
+            request: impl tonic::IntoRequest<super::QueryDenomsMetadataRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryDenomsMetadataResponse>, tonic::Status>
+        {
+            self.inner.ready().await.map_err(|e| {
+                tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
+            })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path =
+                http::uri::PathAndQuery::from_static("/cosmos.bank.v1beta1.Query/DenomsMetadata");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new(
+                "cosmos.bank.v1beta1.Query",
+                "DenomsMetadata",
+            ));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn denom_metadata(
             &mut self,
             request: impl tonic::IntoRequest<super::QueryDenomMetadataRequest>,
@@ -246,24 +264,6 @@ pub mod query_client {
             req.extensions_mut().insert(GrpcMethod::new(
                 "cosmos.bank.v1beta1.Query",
                 "DenomMetadataByQueryString",
-            ));
-            self.inner.unary(req, path, codec).await
-        }
-        pub async fn denoms_metadata(
-            &mut self,
-            request: impl tonic::IntoRequest<super::QueryDenomsMetadataRequest>,
-        ) -> core::result::Result<tonic::Response<super::QueryDenomsMetadataResponse>, tonic::Status>
-        {
-            self.inner.ready().await.map_err(|e| {
-                tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
-            })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path =
-                http::uri::PathAndQuery::from_static("/cosmos.bank.v1beta1.Query/DenomsMetadata");
-            let mut req = request.into_request();
-            req.extensions_mut().insert(GrpcMethod::new(
-                "cosmos.bank.v1beta1.Query",
-                "DenomsMetadata",
             ));
             self.inner.unary(req, path, codec).await
         }
@@ -370,6 +370,10 @@ pub mod query_server {
             &self,
             request: tonic::Request<super::QueryParamsRequest>,
         ) -> core::result::Result<tonic::Response<super::QueryParamsResponse>, tonic::Status>;
+        async fn denoms_metadata(
+            &self,
+            request: tonic::Request<super::QueryDenomsMetadataRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryDenomsMetadataResponse>, tonic::Status>;
         async fn denom_metadata(
             &self,
             request: tonic::Request<super::QueryDenomMetadataRequest>,
@@ -381,10 +385,6 @@ pub mod query_server {
             tonic::Response<super::QueryDenomMetadataByQueryStringResponse>,
             tonic::Status,
         >;
-        async fn denoms_metadata(
-            &self,
-            request: tonic::Request<super::QueryDenomsMetadataRequest>,
-        ) -> core::result::Result<tonic::Response<super::QueryDenomsMetadataResponse>, tonic::Status>;
         async fn denom_owners(
             &self,
             request: tonic::Request<super::QueryDenomOwnersRequest>,
@@ -744,6 +744,46 @@ pub mod query_server {
                     };
                     Box::pin(fut)
                 }
+                "/cosmos.bank.v1beta1.Query/DenomsMetadata" => {
+                    #[allow(non_camel_case_types)]
+                    struct DenomsMetadataSvc<T: Query>(pub Arc<T>);
+                    impl<T: Query> tonic::server::UnaryService<super::QueryDenomsMetadataRequest>
+                        for DenomsMetadataSvc<T>
+                    {
+                        type Response = super::QueryDenomsMetadataResponse;
+                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::QueryDenomsMetadataRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut =
+                                async move { <T as Query>::denoms_metadata(&inner, request).await };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = DenomsMetadataSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
                 "/cosmos.bank.v1beta1.Query/DenomMetadata" => {
                     #[allow(non_camel_case_types)]
                     struct DenomMetadataSvc<T: Query>(pub Arc<T>);
@@ -811,46 +851,6 @@ pub mod query_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = DenomMetadataByQueryStringSvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.unary(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                "/cosmos.bank.v1beta1.Query/DenomsMetadata" => {
-                    #[allow(non_camel_case_types)]
-                    struct DenomsMetadataSvc<T: Query>(pub Arc<T>);
-                    impl<T: Query> tonic::server::UnaryService<super::QueryDenomsMetadataRequest>
-                        for DenomsMetadataSvc<T>
-                    {
-                        type Response = super::QueryDenomsMetadataResponse;
-                        type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<super::QueryDenomsMetadataRequest>,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut =
-                                async move { <T as Query>::denoms_metadata(&inner, request).await };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = DenomsMetadataSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

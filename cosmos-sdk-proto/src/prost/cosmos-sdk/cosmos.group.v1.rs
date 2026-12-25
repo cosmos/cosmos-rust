@@ -290,13 +290,9 @@ pub struct Proposal {
     #[prost(message, repeated, tag = "12")]
     pub messages: ::prost::alloc::vec::Vec<::tendermint_proto::google::protobuf::Any>,
     /// title is the title of the proposal
-    ///
-    /// Since: cosmos-sdk 0.47
     #[prost(string, tag = "13")]
     pub title: ::prost::alloc::string::String,
     /// summary is a short summary of the proposal
-    ///
-    /// Since: cosmos-sdk 0.47
     #[prost(string, tag = "14")]
     pub summary: ::prost::alloc::string::String,
 }
@@ -677,6 +673,26 @@ impl ::prost::Name for EventProposalPruned {
     }
     fn type_url() -> ::prost::alloc::string::String {
         "/cosmos.group.v1.EventProposalPruned".into()
+    }
+}
+/// EventTallyError is an event emitted when a proposal tally failed with an error.
+#[derive(Clone, PartialEq, Eq, ::prost::Message)]
+pub struct EventTallyError {
+    /// proposal_id is the unique ID of the proposal.
+    #[prost(uint64, tag = "1")]
+    pub proposal_id: u64,
+    /// error_message is the raw error output
+    #[prost(string, tag = "2")]
+    pub error_message: ::prost::alloc::string::String,
+}
+impl ::prost::Name for EventTallyError {
+    const NAME: &'static str = "EventTallyError";
+    const PACKAGE: &'static str = "cosmos.group.v1";
+    fn full_name() -> ::prost::alloc::string::String {
+        "cosmos.group.v1.EventTallyError".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "/cosmos.group.v1.EventTallyError".into()
     }
 }
 /// GenesisState defines the group module's genesis state.
@@ -1214,8 +1230,6 @@ impl ::prost::Name for QueryTallyResultResponse {
     }
 }
 /// QueryGroupsRequest is the Query/Groups request type.
-///
-/// Since: cosmos-sdk 0.47.1
 #[derive(Clone, PartialEq, Eq, ::prost::Message)]
 pub struct QueryGroupsRequest {
     /// pagination defines an optional pagination for the request.
@@ -1233,8 +1247,6 @@ impl ::prost::Name for QueryGroupsRequest {
     }
 }
 /// QueryGroupsResponse is the Query/Groups response type.
-///
-/// Since: cosmos-sdk 0.47.1
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct QueryGroupsResponse {
     /// `groups` is all the groups present in state.
@@ -1637,13 +1649,9 @@ pub struct MsgSubmitProposal {
     #[prost(enumeration = "Exec", tag = "5")]
     pub exec: i32,
     /// title is the title of the proposal.
-    ///
-    /// Since: cosmos-sdk 0.47
     #[prost(string, tag = "6")]
     pub title: ::prost::alloc::string::String,
     /// summary is the summary of the proposal.
-    ///
-    /// Since: cosmos-sdk 0.47
     #[prost(string, tag = "7")]
     pub summary: ::prost::alloc::string::String,
 }

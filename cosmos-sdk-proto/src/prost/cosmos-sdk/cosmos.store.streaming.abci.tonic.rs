@@ -12,7 +12,7 @@ pub mod abci_listener_service_client {
     use tonic::codegen::http::Uri;
     use tonic::codegen::*;
     /** ABCIListenerService is the service for the BaseApp ABCIListener interface
-    */
+     */
     #[derive(Debug, Clone)]
     pub struct AbciListenerServiceClient<T> {
         inner: tonic::client::Grpc<T>,
@@ -94,7 +94,7 @@ pub mod abci_listener_service_client {
             self
         }
         /** ListenFinalizeBlock is the corresponding endpoint for ABCIListener.ListenEndBlock
-        */
+         */
         pub async fn listen_finalize_block(
             &mut self,
             request: impl tonic::IntoRequest<super::ListenFinalizeBlockRequest>,
@@ -115,7 +115,7 @@ pub mod abci_listener_service_client {
             self.inner.unary(req, path, codec).await
         }
         /** ListenCommit is the corresponding endpoint for ABCIListener.ListenCommit
-        */
+         */
         pub async fn listen_commit(
             &mut self,
             request: impl tonic::IntoRequest<super::ListenCommitRequest>,
@@ -152,20 +152,20 @@ pub mod abci_listener_service_server {
     #[async_trait]
     pub trait AbciListenerService: std::marker::Send + std::marker::Sync + 'static {
         /** ListenFinalizeBlock is the corresponding endpoint for ABCIListener.ListenEndBlock
-        */
+         */
         async fn listen_finalize_block(
             &self,
             request: tonic::Request<super::ListenFinalizeBlockRequest>,
         ) -> core::result::Result<tonic::Response<super::ListenFinalizeBlockResponse>, tonic::Status>;
         /** ListenCommit is the corresponding endpoint for ABCIListener.ListenCommit
-        */
+         */
         async fn listen_commit(
             &self,
             request: tonic::Request<super::ListenCommitRequest>,
         ) -> core::result::Result<tonic::Response<super::ListenCommitResponse>, tonic::Status>;
     }
     /** ABCIListenerService is the service for the BaseApp ABCIListener interface
-    */
+     */
     #[derive(Debug)]
     pub struct AbciListenerServiceServer<T> {
         inner: Arc<T>,
