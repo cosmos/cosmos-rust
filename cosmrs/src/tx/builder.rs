@@ -2,7 +2,7 @@
 
 use super::Body;
 use crate::Any;
-use tendermint::block;
+use tendermint::{block, Time};
 
 /// Transaction [`Body`] builder which simplifies incrementally assembling and
 /// signing a transaction.
@@ -40,6 +40,20 @@ impl BodyBuilder {
     pub fn timeout_height(&mut self, height: impl Into<block::Height>) -> &mut Self {
         self.body.timeout_height = height.into();
         self
+    }
+
+    /// Set the block time after which the transaction is no longer valid.
+    pub fn timeout_timestamp(&mut self, timeout: impl Into<Time>) -> &mut Self {
+        self.body.timeout_timestamp = Some(timeout.into());
+        self
+    }
+
+    /// Make this an unordered transaction, which needs a timeout.
+    ///
+    /// The sequence number of every signer must be 0.
+    pub fn unordered(&mut self, timeout: impl Into<Time>) -> &mut Self {
+        self.body.unordered = true;
+        self.timeout_timestamp(timeout)
     }
 
     /// Add an extension option.

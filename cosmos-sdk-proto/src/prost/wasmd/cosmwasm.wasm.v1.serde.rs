@@ -2387,6 +2387,9 @@ impl serde::Serialize for ContractInfo {
         if self.extension.is_some() {
             len += 1;
         }
+        if !self.ibc2_port_id.is_empty() {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("cosmwasm.wasm.v1.ContractInfo", len)?;
         if self.code_id != 0 {
             #[allow(clippy::needless_borrow)]
@@ -2413,6 +2416,9 @@ impl serde::Serialize for ContractInfo {
         if let Some(v) = self.extension.as_ref() {
             struct_ser.serialize_field("extension", v)?;
         }
+        if !self.ibc2_port_id.is_empty() {
+            struct_ser.serialize_field("ibc2PortId", &self.ibc2_port_id)?;
+        }
         struct_ser.end()
     }
 }
@@ -2433,6 +2439,8 @@ impl<'de> serde::Deserialize<'de> for ContractInfo {
             "ibc_port_id",
             "ibcPortId",
             "extension",
+            "ibc2_port_id",
+            "ibc2PortId",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -2444,6 +2452,7 @@ impl<'de> serde::Deserialize<'de> for ContractInfo {
             Created,
             IbcPortId,
             Extension,
+            Ibc2PortId,
         }
         #[cfg(feature = "serde")]
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -2476,6 +2485,7 @@ impl<'de> serde::Deserialize<'de> for ContractInfo {
                             "created" => Ok(GeneratedField::Created),
                             "ibcPortId" | "ibc_port_id" => Ok(GeneratedField::IbcPortId),
                             "extension" => Ok(GeneratedField::Extension),
+                            "ibc2PortId" | "ibc2_port_id" => Ok(GeneratedField::Ibc2PortId),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -2502,6 +2512,7 @@ impl<'de> serde::Deserialize<'de> for ContractInfo {
                 let mut created__ = None;
                 let mut ibc_port_id__ = None;
                 let mut extension__ = None;
+                let mut ibc2_port_id__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::CodeId => {
@@ -2549,6 +2560,12 @@ impl<'de> serde::Deserialize<'de> for ContractInfo {
                             }
                             extension__ = map_.next_value()?;
                         }
+                        GeneratedField::Ibc2PortId => {
+                            if ibc2_port_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("ibc2PortId"));
+                            }
+                            ibc2_port_id__ = Some(map_.next_value()?);
+                        }
                     }
                 }
                 Ok(ContractInfo {
@@ -2559,6 +2576,7 @@ impl<'de> serde::Deserialize<'de> for ContractInfo {
                     created: created__,
                     ibc_port_id: ibc_port_id__.unwrap_or_default(),
                     extension: extension__,
+                    ibc2_port_id: ibc2_port_id__.unwrap_or_default(),
                 })
             }
         }
@@ -9641,6 +9659,292 @@ impl<'de> serde::Deserialize<'de> for QueryBuildAddressResponse {
     }
 }
 #[cfg(feature = "serde")]
+impl serde::Serialize for QueryCodeInfoRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.code_id != 0 {
+            len += 1;
+        }
+        let mut struct_ser =
+            serializer.serialize_struct("cosmwasm.wasm.v1.QueryCodeInfoRequest", len)?;
+        if self.code_id != 0 {
+            #[allow(clippy::needless_borrow)]
+            struct_ser.serialize_field(
+                "codeId",
+                alloc::string::ToString::to_string(&self.code_id).as_str(),
+            )?;
+        }
+        struct_ser.end()
+    }
+}
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for QueryCodeInfoRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &["code_id", "codeId"];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            CodeId,
+        }
+        #[cfg(feature = "serde")]
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> core::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(
+                        &self,
+                        formatter: &mut core::fmt::Formatter<'_>,
+                    ) -> core::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> core::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "codeId" | "code_id" => Ok(GeneratedField::CodeId),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = QueryCodeInfoRequest;
+
+            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                formatter.write_str("struct cosmwasm.wasm.v1.QueryCodeInfoRequest")
+            }
+
+            fn visit_map<V>(
+                self,
+                mut map_: V,
+            ) -> core::result::Result<QueryCodeInfoRequest, V::Error>
+            where
+                V: serde::de::MapAccess<'de>,
+            {
+                let mut code_id__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::CodeId => {
+                            if code_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("codeId"));
+                            }
+                            code_id__ = Some(
+                                map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?
+                                    .0,
+                            );
+                        }
+                    }
+                }
+                Ok(QueryCodeInfoRequest {
+                    code_id: code_id__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct(
+            "cosmwasm.wasm.v1.QueryCodeInfoRequest",
+            FIELDS,
+            GeneratedVisitor,
+        )
+    }
+}
+#[cfg(feature = "serde")]
+impl serde::Serialize for QueryCodeInfoResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.code_id != 0 {
+            len += 1;
+        }
+        if !self.creator.is_empty() {
+            len += 1;
+        }
+        if !self.checksum.is_empty() {
+            len += 1;
+        }
+        if self.instantiate_permission.is_some() {
+            len += 1;
+        }
+        let mut struct_ser =
+            serializer.serialize_struct("cosmwasm.wasm.v1.QueryCodeInfoResponse", len)?;
+        if self.code_id != 0 {
+            #[allow(clippy::needless_borrow)]
+            struct_ser.serialize_field(
+                "codeId",
+                alloc::string::ToString::to_string(&self.code_id).as_str(),
+            )?;
+        }
+        if !self.creator.is_empty() {
+            struct_ser.serialize_field("creator", &self.creator)?;
+        }
+        if !self.checksum.is_empty() {
+            #[allow(clippy::needless_borrow)]
+            struct_ser.serialize_field(
+                "checksum",
+                pbjson::private::base64::encode(&self.checksum).as_str(),
+            )?;
+        }
+        if let Some(v) = self.instantiate_permission.as_ref() {
+            struct_ser.serialize_field("instantiatePermission", v)?;
+        }
+        struct_ser.end()
+    }
+}
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for QueryCodeInfoResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "code_id",
+            "codeId",
+            "creator",
+            "checksum",
+            "instantiate_permission",
+            "instantiatePermission",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            CodeId,
+            Creator,
+            Checksum,
+            InstantiatePermission,
+        }
+        #[cfg(feature = "serde")]
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> core::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(
+                        &self,
+                        formatter: &mut core::fmt::Formatter<'_>,
+                    ) -> core::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> core::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "codeId" | "code_id" => Ok(GeneratedField::CodeId),
+                            "creator" => Ok(GeneratedField::Creator),
+                            "checksum" => Ok(GeneratedField::Checksum),
+                            "instantiatePermission" | "instantiate_permission" => {
+                                Ok(GeneratedField::InstantiatePermission)
+                            }
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = QueryCodeInfoResponse;
+
+            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                formatter.write_str("struct cosmwasm.wasm.v1.QueryCodeInfoResponse")
+            }
+
+            fn visit_map<V>(
+                self,
+                mut map_: V,
+            ) -> core::result::Result<QueryCodeInfoResponse, V::Error>
+            where
+                V: serde::de::MapAccess<'de>,
+            {
+                let mut code_id__ = None;
+                let mut creator__ = None;
+                let mut checksum__ = None;
+                let mut instantiate_permission__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::CodeId => {
+                            if code_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("codeId"));
+                            }
+                            code_id__ = Some(
+                                map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?
+                                    .0,
+                            );
+                        }
+                        GeneratedField::Creator => {
+                            if creator__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("creator"));
+                            }
+                            creator__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Checksum => {
+                            if checksum__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("checksum"));
+                            }
+                            checksum__ = Some(
+                                map_.next_value::<::pbjson::private::BytesDeserialize<_>>()?
+                                    .0,
+                            );
+                        }
+                        GeneratedField::InstantiatePermission => {
+                            if instantiate_permission__.is_some() {
+                                return Err(serde::de::Error::duplicate_field(
+                                    "instantiatePermission",
+                                ));
+                            }
+                            instantiate_permission__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(QueryCodeInfoResponse {
+                    code_id: code_id__.unwrap_or_default(),
+                    creator: creator__.unwrap_or_default(),
+                    checksum: checksum__.unwrap_or_default(),
+                    instantiate_permission: instantiate_permission__,
+                })
+            }
+        }
+        deserializer.deserialize_struct(
+            "cosmwasm.wasm.v1.QueryCodeInfoResponse",
+            FIELDS,
+            GeneratedVisitor,
+        )
+    }
+}
+#[cfg(feature = "serde")]
 impl serde::Serialize for QueryCodeRequest {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
@@ -11905,6 +12209,191 @@ impl<'de> serde::Deserialize<'de> for QuerySmartContractStateResponse {
         }
         deserializer.deserialize_struct(
             "cosmwasm.wasm.v1.QuerySmartContractStateResponse",
+            FIELDS,
+            GeneratedVisitor,
+        )
+    }
+}
+#[cfg(feature = "serde")]
+impl serde::Serialize for QueryWasmLimitsConfigRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let len = 0;
+        let struct_ser =
+            serializer.serialize_struct("cosmwasm.wasm.v1.QueryWasmLimitsConfigRequest", len)?;
+        struct_ser.end()
+    }
+}
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for QueryWasmLimitsConfigRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {}
+        #[cfg(feature = "serde")]
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> core::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(
+                        &self,
+                        formatter: &mut core::fmt::Formatter<'_>,
+                    ) -> core::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> core::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        Err(serde::de::Error::unknown_field(value, FIELDS))
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = QueryWasmLimitsConfigRequest;
+
+            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                formatter.write_str("struct cosmwasm.wasm.v1.QueryWasmLimitsConfigRequest")
+            }
+
+            fn visit_map<V>(
+                self,
+                mut map_: V,
+            ) -> core::result::Result<QueryWasmLimitsConfigRequest, V::Error>
+            where
+                V: serde::de::MapAccess<'de>,
+            {
+                while map_.next_key::<GeneratedField>()?.is_some() {
+                    let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                }
+                Ok(QueryWasmLimitsConfigRequest {})
+            }
+        }
+        deserializer.deserialize_struct(
+            "cosmwasm.wasm.v1.QueryWasmLimitsConfigRequest",
+            FIELDS,
+            GeneratedVisitor,
+        )
+    }
+}
+#[cfg(feature = "serde")]
+impl serde::Serialize for QueryWasmLimitsConfigResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.config.is_empty() {
+            len += 1;
+        }
+        let mut struct_ser =
+            serializer.serialize_struct("cosmwasm.wasm.v1.QueryWasmLimitsConfigResponse", len)?;
+        if !self.config.is_empty() {
+            struct_ser.serialize_field("config", &self.config)?;
+        }
+        struct_ser.end()
+    }
+}
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for QueryWasmLimitsConfigResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &["config"];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Config,
+        }
+        #[cfg(feature = "serde")]
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> core::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(
+                        &self,
+                        formatter: &mut core::fmt::Formatter<'_>,
+                    ) -> core::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> core::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "config" => Ok(GeneratedField::Config),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = QueryWasmLimitsConfigResponse;
+
+            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                formatter.write_str("struct cosmwasm.wasm.v1.QueryWasmLimitsConfigResponse")
+            }
+
+            fn visit_map<V>(
+                self,
+                mut map_: V,
+            ) -> core::result::Result<QueryWasmLimitsConfigResponse, V::Error>
+            where
+                V: serde::de::MapAccess<'de>,
+            {
+                let mut config__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Config => {
+                            if config__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("config"));
+                            }
+                            config__ = Some(map_.next_value()?);
+                        }
+                    }
+                }
+                Ok(QueryWasmLimitsConfigResponse {
+                    config: config__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct(
+            "cosmwasm.wasm.v1.QueryWasmLimitsConfigResponse",
             FIELDS,
             GeneratedVisitor,
         )

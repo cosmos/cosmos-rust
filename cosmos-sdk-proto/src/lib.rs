@@ -2,11 +2,12 @@
 #![doc(
     html_logo_url = "https://raw.githubusercontent.com/cosmos/cosmos-rust/main/.images/cosmos.png"
 )]
-#![cfg_attr(docsrs, feature(doc_auto_cfg))]
+#![cfg_attr(docsrs, feature(doc_cfg))]
 #![allow(
     rustdoc::bare_urls,
     rustdoc::broken_intra_doc_links,
-    clippy::derive_partial_eq_without_eq
+    clippy::derive_partial_eq_without_eq,
+    clippy::doc_lazy_continuation
 )]
 #![forbid(unsafe_code)]
 #![warn(trivial_casts, trivial_numeric_casts, unused_import_braces)]
@@ -129,6 +130,13 @@ pub mod cosmos {
         }
     }
 
+    /// Hooks that run at regular intervals.
+    pub mod epochs {
+        pub mod v1beta1 {
+            include!("prost/cosmos-sdk/cosmos.epochs.v1beta1.rs");
+        }
+    }
+
     /// Messages and services handling evidence
     pub mod evidence {
         pub mod v1beta1 {
@@ -171,6 +179,13 @@ pub mod cosmos {
     pub mod params {
         pub mod v1beta1 {
             include!("prost/cosmos-sdk/cosmos.params.v1beta1.rs");
+        }
+    }
+
+    /// Messages and services handling the community pool
+    pub mod protocolpool {
+        pub mod v1 {
+            include!("prost/cosmos-sdk/cosmos.protocolpool.v1.rs");
         }
     }
 

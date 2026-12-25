@@ -11,8 +11,6 @@ pub mod query_client {
     )]
     use tonic::codegen::http::Uri;
     use tonic::codegen::*;
-    /** Query is the app module query service.
-    */
     #[derive(Debug, Clone)]
     pub struct QueryClient<T> {
         inner: tonic::client::Grpc<T>,
@@ -93,8 +91,6 @@ pub mod query_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
-        /** Config returns the current app config.
-        */
         pub async fn config(
             &mut self,
             request: impl tonic::IntoRequest<super::QueryConfigRequest>,
@@ -103,7 +99,7 @@ pub mod query_client {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/cosmos.app.v1alpha1.Query/Config");
             let mut req = request.into_request();
             req.extensions_mut()
@@ -126,15 +122,11 @@ pub mod query_server {
     /// Generated trait containing gRPC methods that should be implemented for use with QueryServer.
     #[async_trait]
     pub trait Query: std::marker::Send + std::marker::Sync + 'static {
-        /** Config returns the current app config.
-        */
         async fn config(
             &self,
             request: tonic::Request<super::QueryConfigRequest>,
         ) -> core::result::Result<tonic::Response<super::QueryConfigResponse>, tonic::Status>;
     }
-    /** Query is the app module query service.
-    */
     #[derive(Debug)]
     pub struct QueryServer<T> {
         inner: Arc<T>,
@@ -230,7 +222,7 @@ pub mod query_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ConfigSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,

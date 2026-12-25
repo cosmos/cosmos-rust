@@ -4,11 +4,11 @@ use crate::{
     crypto::{secp256k1::Signature, PublicKey},
     ErrorReport, Result,
 };
-use ecdsa::signature::{Keypair, Signer};
-use k256::ecdsa::VerifyingKey;
-
-#[cfg(feature = "getrandom")]
-use rand_core::OsRng;
+use k256::ecdsa::{
+    signature::{Keypair, Signer},
+    VerifyingKey,
+};
+use k256::elliptic_curve::{rand_core::CryptoRng, Generate};
 
 /// ECDSA/secp256k1 signing key (i.e. private key)
 ///
@@ -41,10 +41,15 @@ impl SigningKey {
         Ok(Self::new(Box::new(signing_key)))
     }
 
-    /// Generate a random signing key.
+    /// Generate a random signing key using the operating system's random number generator.
     #[cfg(feature = "getrandom")]
     pub fn random() -> Self {
-        Self::new(Box::new(k256::ecdsa::SigningKey::random(&mut OsRng)))
+        Self::new(Box::new(k256::ecdsa::SigningKey::generate()))
+    }
+
+    /// Generate a random signing key using the provided random number generator.
+    pub fn random_from_rng<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
+        Self::new(Box::new(k256::ecdsa::SigningKey::generate_from_rng(rng)))
     }
 
     /// Derive a signing key from a [`bip32::DerivationPath`].
@@ -56,7 +61,7 @@ impl SigningKey {
         seed: impl AsRef<[u8]>,
         path: &bip32::DerivationPath,
     ) -> bip32::Result<Self> {
-        bip32::XPrv::derive_from_path(seed, path).map(Into::into)
+        bip32::XPrv::derive_from_path(seed.as_ref(), path).map(Into::into)
     }
 
     /// Sign the given message, returning a signature.
@@ -105,7 +110,7 @@ impl From<&bip32::XPrv> for SigningKey {
 /// This is a trait which enables plugging any backing signing implementation
 /// which produces a compatible [`Signature`] and [`VerifyingKey`].
 ///
-/// Note that this trait is bounded on [`ecdsa::signature::Signer`], which is
+/// Note that this trait is bounded on [`k256::ecdsa::signature::Signer`], which is
 /// what is actually used to produce a signature for a given message.
 pub trait EcdsaSigner:
     Signer<Signature> + Keypair<VerifyingKey = VerifyingKey> + Sync + Send

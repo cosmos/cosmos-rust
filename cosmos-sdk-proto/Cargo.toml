@@ -13,21 +13,22 @@ readme = "README.md"
 categories = ["cryptography", "cryptography::cryptocurrencies", "database"]
 keywords = ["blockchain", "cosmos", "tendermint", "proto"]
 edition = "2021"
-rust-version = "1.75"
+rust-version = "1.88"
 
 [dependencies]
-prost = { version = "0.13", default-features = false }
-tendermint-proto = { version = "0.40.0" }
+prost = { version = "0.14", default-features = false }
+tendermint-proto = { version = "0.41.0" }
 
 # Optional dependencies
-tonic = { version = "0.13", optional = true, default-features = false, features = ["codegen", "prost"] }
+tonic = { version = "0.14", optional = true, default-features = false, features = ["codegen"] }
+tonic-prost = { version = "0.14", optional = true, default-features = false }
 serde = { version = "1.0.203", optional = true, default-features = false, features = ["alloc"] }
 pbjson = { package = "informalsystems-pbjson", optional = true, default-features = false, version = "0.7" }
 
 [features]
 default = ["grpc-transport"]
 std = ["prost/std", "tendermint-proto/std"]
-grpc = ["std", "tonic"]
+grpc = ["std", "tonic", "tonic-prost"]
 grpc-transport = ["grpc", "tonic/transport"]
 cosmwasm = []
 serde = ["dep:serde", "pbjson"]

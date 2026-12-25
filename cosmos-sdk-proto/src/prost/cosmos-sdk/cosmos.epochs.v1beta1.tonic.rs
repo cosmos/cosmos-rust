@@ -11,6 +11,8 @@ pub mod query_client {
     )]
     use tonic::codegen::http::Uri;
     use tonic::codegen::*;
+    /** Query defines the gRPC querier service.
+     */
     #[derive(Debug, Clone)]
     pub struct QueryClient<T> {
         inner: tonic::client::Grpc<T>,
@@ -91,33 +93,42 @@ pub mod query_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
-        pub async fn get(
+        /** EpochInfos provide running epochInfos
+         */
+        pub async fn epoch_infos(
             &mut self,
-            request: impl tonic::IntoRequest<super::GetRequest>,
-        ) -> core::result::Result<tonic::Response<super::GetResponse>, tonic::Status> {
+            request: impl tonic::IntoRequest<super::QueryEpochInfosRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryEpochInfosResponse>, tonic::Status>
+        {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/cosmos.orm.query.v1alpha1.Query/Get");
+            let codec = tonic_prost::ProstCodec::default();
+            let path =
+                http::uri::PathAndQuery::from_static("/cosmos.epochs.v1beta1.Query/EpochInfos");
             let mut req = request.into_request();
             req.extensions_mut()
-                .insert(GrpcMethod::new("cosmos.orm.query.v1alpha1.Query", "Get"));
+                .insert(GrpcMethod::new("cosmos.epochs.v1beta1.Query", "EpochInfos"));
             self.inner.unary(req, path, codec).await
         }
-        pub async fn list(
+        /** CurrentEpoch provide current epoch of specified identifier
+         */
+        pub async fn current_epoch(
             &mut self,
-            request: impl tonic::IntoRequest<super::ListRequest>,
-        ) -> core::result::Result<tonic::Response<super::ListResponse>, tonic::Status> {
+            request: impl tonic::IntoRequest<super::QueryCurrentEpochRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryCurrentEpochResponse>, tonic::Status>
+        {
             self.inner.ready().await.map_err(|e| {
                 tonic::Status::unknown(alloc::format!("Service was not ready: {}", e.into()))
             })?;
-            let codec = tonic::codec::ProstCodec::default();
+            let codec = tonic_prost::ProstCodec::default();
             let path =
-                http::uri::PathAndQuery::from_static("/cosmos.orm.query.v1alpha1.Query/List");
+                http::uri::PathAndQuery::from_static("/cosmos.epochs.v1beta1.Query/CurrentEpoch");
             let mut req = request.into_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("cosmos.orm.query.v1alpha1.Query", "List"));
+            req.extensions_mut().insert(GrpcMethod::new(
+                "cosmos.epochs.v1beta1.Query",
+                "CurrentEpoch",
+            ));
             self.inner.unary(req, path, codec).await
         }
     }
@@ -136,15 +147,21 @@ pub mod query_server {
     /// Generated trait containing gRPC methods that should be implemented for use with QueryServer.
     #[async_trait]
     pub trait Query: std::marker::Send + std::marker::Sync + 'static {
-        async fn get(
+        /** EpochInfos provide running epochInfos
+         */
+        async fn epoch_infos(
             &self,
-            request: tonic::Request<super::GetRequest>,
-        ) -> core::result::Result<tonic::Response<super::GetResponse>, tonic::Status>;
-        async fn list(
+            request: tonic::Request<super::QueryEpochInfosRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryEpochInfosResponse>, tonic::Status>;
+        /** CurrentEpoch provide current epoch of specified identifier
+         */
+        async fn current_epoch(
             &self,
-            request: tonic::Request<super::ListRequest>,
-        ) -> core::result::Result<tonic::Response<super::ListResponse>, tonic::Status>;
+            request: tonic::Request<super::QueryCurrentEpochRequest>,
+        ) -> core::result::Result<tonic::Response<super::QueryCurrentEpochResponse>, tonic::Status>;
     }
+    /** Query defines the gRPC querier service.
+     */
     #[derive(Debug)]
     pub struct QueryServer<T> {
         inner: Arc<T>,
@@ -218,18 +235,19 @@ pub mod query_server {
         }
         fn call(&mut self, req: http::Request<B>) -> Self::Future {
             match req.uri().path() {
-                "/cosmos.orm.query.v1alpha1.Query/Get" => {
+                "/cosmos.epochs.v1beta1.Query/EpochInfos" => {
                     #[allow(non_camel_case_types)]
-                    struct GetSvc<T: Query>(pub Arc<T>);
-                    impl<T: Query> tonic::server::UnaryService<super::GetRequest> for GetSvc<T> {
-                        type Response = super::GetResponse;
+                    struct EpochInfosSvc<T: Query>(pub Arc<T>);
+                    impl<T: Query> tonic::server::UnaryService<super::QueryEpochInfosRequest> for EpochInfosSvc<T> {
+                        type Response = super::QueryEpochInfosResponse;
                         type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
                         fn call(
                             &mut self,
-                            request: tonic::Request<super::GetRequest>,
+                            request: tonic::Request<super::QueryEpochInfosRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
-                            let fut = async move { <T as Query>::get(&inner, request).await };
+                            let fut =
+                                async move { <T as Query>::epoch_infos(&inner, request).await };
                             Box::pin(fut)
                         }
                     }
@@ -239,8 +257,8 @@ pub mod query_server {
                     let max_encoding_message_size = self.max_encoding_message_size;
                     let inner = self.inner.clone();
                     let fut = async move {
-                        let method = GetSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let method = EpochInfosSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -255,18 +273,19 @@ pub mod query_server {
                     };
                     Box::pin(fut)
                 }
-                "/cosmos.orm.query.v1alpha1.Query/List" => {
+                "/cosmos.epochs.v1beta1.Query/CurrentEpoch" => {
                     #[allow(non_camel_case_types)]
-                    struct ListSvc<T: Query>(pub Arc<T>);
-                    impl<T: Query> tonic::server::UnaryService<super::ListRequest> for ListSvc<T> {
-                        type Response = super::ListResponse;
+                    struct CurrentEpochSvc<T: Query>(pub Arc<T>);
+                    impl<T: Query> tonic::server::UnaryService<super::QueryCurrentEpochRequest> for CurrentEpochSvc<T> {
+                        type Response = super::QueryCurrentEpochResponse;
                         type Future = BoxFuture<tonic::Response<Self::Response>, tonic::Status>;
                         fn call(
                             &mut self,
-                            request: tonic::Request<super::ListRequest>,
+                            request: tonic::Request<super::QueryCurrentEpochRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
-                            let fut = async move { <T as Query>::list(&inner, request).await };
+                            let fut =
+                                async move { <T as Query>::current_epoch(&inner, request).await };
                             Box::pin(fut)
                         }
                     }
@@ -276,8 +295,8 @@ pub mod query_server {
                     let max_encoding_message_size = self.max_encoding_message_size;
                     let inner = self.inner.clone();
                     let fut = async move {
-                        let method = ListSvc(inner);
-                        let codec = tonic::codec::ProstCodec::default();
+                        let method = CurrentEpochSvc(inner);
+                        let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
                                 accept_compression_encodings,
@@ -321,7 +340,7 @@ pub mod query_server {
         }
     }
     /// Generated gRPC service name
-    pub const SERVICE_NAME: &str = "cosmos.orm.query.v1alpha1.Query";
+    pub const SERVICE_NAME: &str = "cosmos.epochs.v1beta1.Query";
     impl<T> tonic::server::NamedService for QueryServer<T> {
         const NAME: &'static str = SERVICE_NAME;
     }

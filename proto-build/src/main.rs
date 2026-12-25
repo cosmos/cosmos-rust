@@ -20,10 +20,10 @@ use walkdir::WalkDir;
 static QUIET: AtomicBool = AtomicBool::new(false);
 
 /// The Cosmos SDK commit or tag to be cloned and used to build the proto files
-const COSMOS_SDK_REV: &str = "v0.50.9";
+const COSMOS_SDK_REV: &str = "v0.53.9";
 
 /// The wasmd commit or tag to be cloned and used to build the proto files
-const WASMD_REV: &str = "v0.52.0";
+const WASMD_REV: &str = "v0.61.17";
 
 // All paths must end with a / and either be absolute or include a ./ to reference the current
 // working directory.
@@ -90,8 +90,7 @@ fn main() {
 
     if is_github() {
         println!(
-            "Rebuild protos with proto-build (cosmos-sdk rev: {}, wasmd rev: {}))",
-            COSMOS_SDK_REV, WASMD_REV
+            "Rebuild protos with proto-build (cosmos-sdk rev: {COSMOS_SDK_REV}, wasmd rev: {WASMD_REV}))"
         );
     }
 }
@@ -180,8 +179,8 @@ fn update_submodules() {
     run_git(["-C", COSMOS_SDK_DIR, "fetch"]);
     run_git(["-C", COSMOS_SDK_DIR, "reset", "--hard", COSMOS_SDK_REV]);
 
+    // Not another `submodule update`, which would also undo the reset above.
     info!("Updating wasmd submodule...");
-    run_git(["submodule", "update", "--init"]);
     run_git(["-C", WASMD_DIR, "fetch"]);
     run_git(["-C", WASMD_DIR, "reset", "--hard", WASMD_REV]);
 }
@@ -269,7 +268,7 @@ fn copy_generated_files(from_dir: &Path, to_dir: &Path) {
 
     if !errors.is_empty() {
         for e in errors {
-            eprintln!("[error] Error while copying compiled file: {}", e);
+            eprintln!("[error] Error while copying compiled file: {e}");
         }
 
         panic!("[error] Aborted.");
@@ -309,6 +308,10 @@ fn copy_and_patch(src: impl AsRef<Path>, dest: impl AsRef<Path>) -> io::Result<(
             "#[cfg(feature = \"serde\")]\n\
             impl<'de> serde::Deserialize<'de> for",
         ),
+        // prost-build derives `Hash` from the proto definitions, but the
+        // `extern_path` type `tendermint_proto::google::protobuf::Any` does not
+        // implement it, so don't derive it on messages and oneofs.
+        ("Eq, Hash, ::prost::(Message|Oneof)", "Eq, ::prost::${1}"),
         // no_std compatibility
         ("std::fmt", "core::fmt"),
         ("std::option", "core::option"),
@@ -326,7 +329,7 @@ fn copy_and_patch(src: impl AsRef<Path>, dest: impl AsRef<Path>) -> io::Result<(
     // Skip proto files belonging to `EXCLUDED_PROTO_PACKAGES`
     for package in EXCLUDED_PROTO_PACKAGES {
         if let Some(filename) = src.as_ref().file_name().and_then(OsStr::to_str) {
-            if filename.starts_with(&format!("{}.", package)) {
+            if filename.starts_with(&format!("{package}.")) {
                 return Ok(());
             }
         }
@@ -360,7 +363,7 @@ fn apply_patches(proto_dir: &Path) {
         ),
     ] {
         patch_file(
-            &proto_dir.join("cosmos-sdk/cosmos.staking.v1beta1.rs"),
+            proto_dir.join("cosmos-sdk/cosmos.staking.v1beta1.rs"),
             &Regex::new(pattern).unwrap(),
             replacement,
         )
@@ -378,7 +381,7 @@ fn apply_patches(proto_dir: &Path) {
         ),
     ] {
         patch_file(
-            &proto_dir.join("cosmos-sdk/cosmos.staking.v1beta1.serde.rs"),
+            proto_dir.join("cosmos-sdk/cosmos.staking.v1beta1.serde.rs"),
             &Regex::new(pattern).unwrap(),
             replacement,
         )
